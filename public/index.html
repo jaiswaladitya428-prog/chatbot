@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gemini AI Nexus | Next-Gen Chatbot</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Highlight.js Theme (Atom One Dark style) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <!-- Vanilla CSS Design -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <i data-lucide="sparkles"></i>
+          </div>
+          <h1>Gemini Nexus</h1>
+        </div>
+        <button class="icon-btn close-sidebar-btn" id="closeSidebarBtn" title="Close Sidebar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <button class="new-chat-btn" id="newChatBtn">
+        <i data-lucide="plus"></i>
+        <span>New Chat</span>
+      </button>
+
+      <!-- Chat History -->
+      <div class="sidebar-section scrollable" id="chatHistorySection">
+        <h2 class="section-title">Recent Chats</h2>
+        <div class="chat-list" id="chatList">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Settings Sidebar Section -->
+      <div class="sidebar-section settings-section">
+        <h2 class="section-title">Configurations</h2>
+        
+        <!-- Model Selection -->
+        <div class="setting-item">
+          <label for="modelSelect">Gemini Model</label>
+          <div class="select-wrapper">
+            <select id="modelSelect">
+              <option value="gemini-2.5-flash" selected>Gemini 2.5 Flash</option>
+              <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
+              <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+              <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+              <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
+            </select>
+            <i data-lucide="chevron-down" class="select-icon"></i>
+          </div>
+        </div>
+
+        <!-- Temperature -->
+        <div class="setting-item">
+          <div class="slider-header">
+            <label for="tempSlider">Temperature</label>
+            <span id="tempVal">0.7</span>
+          </div>
+          <input type="range" id="tempSlider" min="0.0" max="2.0" step="0.1" value="0.7">
+        </div>
+
+        <!-- System Prompt -->
+        <div class="setting-item">
+          <label for="systemPrompt">System Instructions</label>
+          <textarea id="systemPrompt" placeholder="E.g., You are a helpful assistant that writes clean, documented code..."></textarea>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- Main Chat Workspace -->
+    <main class="chat-workspace">
+      <!-- Chat Header -->
+      <header class="chat-header">
+        <div class="header-left">
+          <button class="icon-btn menu-btn" id="menuBtn" title="Open Settings">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="chat-info">
+            <h2 id="activeChatTitle">New Chat</h2>
+            <div class="model-badge" id="activeModelBadge">
+              <i data-lucide="cpu"></i>
+              <span>gemini-2.5-flash</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-right">
+          <button class="icon-btn delete-chat-btn" id="deleteCurrentChatBtn" title="Delete Current Chat" disabled>
+            <i data-lucide="trash-2"></i>
+          </button>
+          <button class="icon-btn clear-chat-btn" id="clearChatBtn" title="Clear Chat History">
+            <i data-lucide="refresh-cw"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Chat History Area -->
+      <div class="chat-feed" id="chatFeed">
+        <!-- Welcome Screen (Default empty state) -->
+        <div class="welcome-container" id="welcomeContainer">
+          <div class="welcome-logo">
+            <i data-lucide="bot"></i>
+          </div>
+          <h1>Welcome to Gemini AI Nexus</h1>
+          <p>A fast, premium interface powered by Google's generative models. Start typing below or choose an idea to begin.</p>
+          
+          <div class="suggestion-grid">
+            <div class="suggestion-card" data-prompt="Explain quantum physics to a 10-year-old using simple analogies.">
+              <div class="suggestion-icon"><i data-lucide="atom"></i></div>
+              <h3>Explain concepts</h3>
+              <p>Simple analogies for complex physics topics</p>
+            </div>
+            <div class="suggestion-card" data-prompt="Write a clean, responsive CSS card layout with a hover glowing effect.">
+              <div class="suggestion-icon"><i data-lucide="code-2"></i></div>
+              <h3>Code helper</h3>
+              <p>Generate clean HTML/CSS snippets</p>
+            </div>
+            <div class="suggestion-card" data-prompt="Help me brainstorm 5 unique titles and descriptions for a new sci-fi novel about time loops.">
+              <div class="suggestion-icon"><i data-lucide="lightbulb"></i></div>
+              <h3>Creative ideas</h3>
+              <p>Brainstorm names, hooks, and plot structures</p>
+            </div>
+            <div class="suggestion-card" data-prompt="Draft a polite email to a client explaining that their project scope has expanded and needs a timeline adjustment.">
+              <div class="suggestion-icon"><i data-lucide="mail"></i></div>
+              <h3>Write copy</h3>
+              <p>Draft professional emails, articles, or scripts</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Messages list -->
+        <div class="messages-container" id="messagesContainer">
+          <!-- Dynamically populated by JS -->
+        </div>
+
+        <!-- Typing Indicator (glowing pulse) -->
+        <div class="typing-indicator" id="typingIndicator">
+          <div class="bot-avatar">
+            <i data-lucide="bot"></i>
+          </div>
+          <div class="typing-bubble">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Input Area -->
+      <footer class="chat-footer">
+        <div class="input-panel">
+          <div class="input-actions-left">
+            <!-- Space for attachments or controls if needed -->
+          </div>
+          <div class="textarea-wrapper">
+            <textarea id="chatInput" placeholder="Message Gemini..." rows="1"></textarea>
+          </div>
+          <div class="input-actions-right">
+            <!-- Abort / Stop Generation Button -->
+            <button class="abort-btn" id="abortBtn" title="Stop Generation" type="button">
+              <i data-lucide="square"></i>
+            </button>
+            <!-- Send Button -->
+            <button class="send-btn" id="sendBtn" title="Send Message" type="submit">
+              <i data-lucide="send"></i>
+            </button>
+          </div>
+        </div>
+        <div class="footer-meta">
+          Gemini can make mistakes. Verify important info. Press Enter to send, Shift+Enter for new line.
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- CDN scripts -->
+  <!-- Marked JS for parsing markdown -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- Highlight.js for syntax highlighting -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <!-- Main application script -->
+  <script src="app.js"></script>
+</body>
+</html>
